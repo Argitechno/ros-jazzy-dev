@@ -1,13 +1,12 @@
 #!/bin/bash
 set -e
 
-IMAGE_NAME="baxter-ros2-dev"
-CONTAINER_NAME="baxter-ros2-dev-container"
+IMAGE_NAME="ros2-jazzy-dev"
+CONTAINER_NAME="ros2-jazzy-dev-container"
 
-# Script directory is ros-noetic-baxter folder
+# Script directory is ros-jazzy-dev folder
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEFAULT_WS_PATH="$SCRIPT_DIR/baxter_ws"   # Default workspace path (can be overridden by user)
-BAXTER_SH_SRC="$SCRIPT_DIR/baxter.sh"     # Path to baxter.sh script on host
+DEFAULT_WS_PATH="$SCRIPT_DIR/dev_ws"   # Default workspace path (can be overridden by user)
 
 # Use workspace path from first argument or default
 HOST_WS_PATH="${1:-$DEFAULT_WS_PATH}"
@@ -16,7 +15,7 @@ HOST_WS_PATH="${1:-$DEFAULT_WS_PATH}"
 WS_BASENAME="$(basename "$HOST_WS_PATH")"
 
 # Construct container workspace path dynamically based on host folder name
-CONTAINER_WS_PATH="/home/baxter/$WS_BASENAME"
+CONTAINER_WS_PATH="/home/dev/$WS_BASENAME"
 
 echo "[*] Using workspace path on host: $HOST_WS_PATH"
 echo "[*] Mounting workspace in container as: $CONTAINER_WS_PATH"
@@ -29,12 +28,11 @@ docker run -it --rm \
     --env="DISPLAY=$DISPLAY" \
     --env="QT_X11_NO_MITSHM=1" \
     --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" \
-    --volume="${HOME}/.Xauthority:/home/baxter/.Xauthority:rw" \
-    --env="XAUTHORITY=/home/baxter/.Xauthority" \
+    --volume="${HOME}/.Xauthority:/home/dev/.Xauthority:rw" \
+    --env="XAUTHORITY=/home/dev/.Xauthority" \
     --device /dev/dri \
     --privileged \
     --volume="$HOST_WS_PATH:$CONTAINER_WS_PATH" \
-    --volume="$BAXTER_SH_SRC:$CONTAINER_WS_PATH/baxter.sh:ro" \
     --workdir="$CONTAINER_WS_PATH" \
     --name "$CONTAINER_NAME" \
     "$IMAGE_NAME"

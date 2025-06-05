@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-IMAGE_NAME="baxter-ros2-jazzy"
+IMAGE_NAME="ros2-jazzy"
 DOCKERFILE="Dockerfile.base"
 
 echo "[*] Building Docker image: $IMAGE_NAME from $DOCKERFILE"

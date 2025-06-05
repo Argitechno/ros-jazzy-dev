@@ -1,4 +1,4 @@
-FROM baxter-ros2-jazzy
+FROM ros2-jazzy
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV LANG=C.UTF-8
@@ -25,23 +25,21 @@ RUN apt update \
 RUN apt update \
     && apt install -y \
         terminator \
-        nano
-# Create a non-root user 'baxter' with sudo access
+        nano \
+	neovim
+# Create a non-root user 'dev' with sudo access
 
 RUN apt install -y \
         plocate \
     && updatedb \
     && rm -rf /var/lib/apt/lists/*
 
-RUN useradd -m -s /bin/bash baxter && \
-    echo "baxter ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/baxter && \
-    chmod 0440 /etc/sudoers.d/baxter
+RUN useradd -m -s /bin/bash dev && \
+    echo "dev ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/dev && \
+    chmod 0440 /etc/sudoers.d/dev
 
 # Set workdir and switch to non-root user
-WORKDIR /home/baxter
-USER baxter
-
-COPY entrypoint_dev.sh /entrypoint.sh
-ENTRYPOINT ["/entrypoint.sh"]
+WORKDIR /home/dev
+USER dev 
 
 CMD ["terminator", "-u"]
