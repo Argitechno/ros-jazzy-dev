@@ -34,14 +34,11 @@ RUN apt install -y \
     && updatedb \
     && rm -rf /var/lib/apt/lists/*
 
-ARG UID=1001
-ARG GID=1000
-
-RUN useradd -m -u $UID -g $GID -s /bin/bash dev && \
+RUN usermod -l dev ubuntu && \
+    groupmod -n dev ubuntu && \
+    usermod -d /home/dev -m dev && \
     echo "dev ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/dev && \
     chmod 0440 /etc/sudoers.d/dev
-
-USER dev
 
 # Set workdir and switch to non-root user
 WORKDIR /home/dev
